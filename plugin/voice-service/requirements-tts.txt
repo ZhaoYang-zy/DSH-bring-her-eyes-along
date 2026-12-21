@@ -1,0 +1,25 @@
+# CosyVoice2 专用环境（.venv-tts）
+# 和 ASR 环境必须分开：它要 transformers 4.51 / diffusers 0.29，funasr 那边要新的 numpy 生态，
+# 装在一起必然打架。
+#
+# 安装顺序见 plugin/scripts/install-voice.ps1：
+#   1) 先装 torch（cu128）
+#   2) 再装 CosyVoice 源码自带的 requirements.txt
+#   3) 最后把这个文件里的版本压回去（源码的依赖会拉最新版，把 4.51 覆盖掉）
+
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.9.1+cu128
+torchaudio==2.9.1+cu128
+
+# 这三个必须锁：transformers 5.x / tokenizers 0.22 / hub 1.x 会让 CosyVoice 直接崩
+transformers==4.51.3
+tokenizers==0.21.4
+huggingface_hub==0.36.2
+diffusers==0.29.0
+
+numpy==2.5.5
+soundfile==0.14.0
+librosa==1.0.1
+onnxruntime==1.32.0
+modelscope==1.40.3

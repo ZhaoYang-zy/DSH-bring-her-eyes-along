@@ -1,0 +1,12 @@
+{
+  "modelscopeCache": "models",
+  "asrModel": "iic/SenseVoiceSmall",
+  "asrDevice": "cpu",
+  "ttsBackend": "cosyvoice",
+  "cosyModel": "models/models/iic--CosyVoice2-0.5B/snapshots/master",
+  "cosyDir": ".tmp/CosyVoice-main",
+  "matchaDir": ".tmp/Matcha-TTS-main",
+  "cosyRef": "voice-service/voices/ref.wav",
+  "voicePort": 8811,
+  "cosyPort": 8812
+}

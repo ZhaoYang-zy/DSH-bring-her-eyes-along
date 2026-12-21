@@ -1,0 +1,16 @@
+# 主语音服务（ASR）依赖
+# torch 必须是 cu128：RTX 50 系（Blackwell, sm_120）在旧轮子上会报 "no kernel image"
+# 版本全部锁死：这套组合是实测跑通的，浮动版本容易踩 transformers / tokenizers 的坑
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.9.1+cu128
+torchaudio==2.9.1+cu128
+funasr==1.4.29
+modelscope==1.40.3
+numpy==2.5.5
+soundfile==0.14.0
+transformers==4.51.3
+tokenizers==0.21.4
+huggingface_hub==0.36.2
+librosa==1.0.1
+edge-tts==7.4.2

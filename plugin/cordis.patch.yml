@@ -1,0 +1,8 @@
+# 装载补丁：把 Host 插件挂进当前 profile。
+# name 必须和 package.json 的 name 一致，否则 loader 解析不到包。
+- insert:
+    - id: companion-eyes
+      name: dsh-bring-her-eyes-along
+      config:
+        host: 127.0.0.1
+        port: 8787

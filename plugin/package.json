@@ -1,0 +1,62 @@
+{
+  "name": "dsh-bring-her-eyes-along",
+  "version": "0.1.0",
+  "description": "让陪伴 AI 借你的手机看世界：相机画面、本地语音、记忆、打断与主动开口的 DSH 插件。",
+  "type": "module",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "companion",
+    "vision",
+    "voice",
+    "cosyvoice",
+    "sensevoice",
+    "android",
+    "memory"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "src",
+    "public",
+    "locale",
+    "docs",
+    "scripts",
+    "voice-service",
+    "start-voice.ps1",
+    "icon.png",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "prepack": "node scripts/prepack.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}
