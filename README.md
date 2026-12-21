@@ -142,6 +142,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<安装目录>\start-voice.
 .\start-voice.ps1
 ```
 
+安装器会把 `start-voice.ps1` 复制到安装根目录；如果安装根目录就是项目根目录，项目根目录就会出现这个脚本（它不在源码仓库中）。
+
 语音服务会启动两个端口：
 
 ```text
@@ -359,6 +361,7 @@ plugin/voice-service/voices/
 │  │  ├─ character.js              表情标签解析
 │  │  └─ voice.js                  语音服务客户端
 │  ├─ scripts/                     语音环境安装脚本
+│  ├─ start-voice.ps1              语音服务启动脚本
 │  └─ voice-service/               Python 语音服务源码
 │     ├─ server.py                 ASR + TTS 代理
 │     ├─ cosy_server.py            CosyVoice2 服务
@@ -366,7 +369,6 @@ plugin/voice-service/voices/
 │     └─ voices/                   参考音色
 ├─ app-android/                    Android 客户端（Kotlin）
 ├─ docs/                           安装和设计文档
-├─ start-voice.ps1                 启动本地语音服务
 ├─ build-apk.ps1                   编译 Android APK
 └─ dist/                           打包产物，不提交
 ```
@@ -513,7 +515,7 @@ pnpm pack --pack-destination ..\dist
 .\build-apk.ps1
 ```
 
-`plugin/voice-service` 是仓库里的唯一语音服务源码；`plugin/scripts/prepack.mjs` 会在打包前检查它，并刷新 `start-voice.ps1`。
+`plugin/voice-service` 是仓库里的唯一语音服务源码；`plugin/scripts/prepack.mjs` 会在打包前检查它和 `plugin/start-voice.ps1`。
 
 ---
 

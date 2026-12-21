@@ -100,9 +100,9 @@ her-eyes/
 │  ├─ src/                网关、大脑、记忆、人设、安装器
 │  ├─ scripts/            install-voice.ps1（安装器）+ prepack.mjs
 │  ├─ client.js           设置页 UI
+│  ├─ start-voice.ps1     启动脚本（读 voice.config.json）
 │  └─ voice-service/      Python：ASR 主服务 8811 + CosyVoice2 8812
 ├─ app-android/           Android 客户端（Kotlin，零第三方依赖）
-├─ start-voice.ps1        启动脚本（读 voice.config.json）
 ├─ build-apk.ps1          编译 APK
 └─ dist/                  打包产物（git 不跟踪）
 ```

@@ -44,6 +44,7 @@ jimeng-*.png
 STATUS.md
 PLAN.md
 /voice-service/
+/start-voice.ps1
 **/__pycache__/
 *.pyc
 
